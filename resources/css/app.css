@@ -6,4 +6,22 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-ink: #0A0D0B;
+    --color-surface: #121816;
+    --color-surface2: #0D1210;
+    --color-mint: #2EEA8A;
+    --color-teal2: #2DD4BF;
+    --color-grape: #8B7CF6;
+    --color-amber2: #F5B544;
+    --color-paper: #F2F5F3;
+    --color-muted: #8A9790;
+    --color-dim: #5C6B64;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-ink);
+        color: var(--color-paper);
+    }
 }
