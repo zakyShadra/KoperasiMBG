@@ -31,6 +31,11 @@
         <button type="submit" class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink">Filter</button>
     </form>
 
+    <div class="mt-3 flex gap-2">
+        <a href="{{ route('laporan.keuangan.ekspor', array_merge($filter, ['format' => 'pdf'])) }}" class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink">Unduh PDF</a>
+        <a href="{{ route('laporan.keuangan.ekspor', array_merge($filter, ['format' => 'csv'])) }}" class="rounded-full bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10">Unduh CSV (Excel)</a>
+    </div>
+
     <div class="mt-4 overflow-x-auto rounded-[14px] border border-white/[0.07] bg-surface">
         <table class="w-full text-sm">
             <thead>

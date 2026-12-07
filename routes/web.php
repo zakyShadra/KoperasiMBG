@@ -11,6 +11,7 @@ use App\Http\Controllers\KoperasiProductController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\PurchaseRequestController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SatuanController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\StocktakeController;
@@ -150,6 +151,23 @@ Route::middleware(['auth', 'direktur.readonly'])->group(function () {
         Route::get('/keuangan', [FinancialTransactionController::class, 'index'])->name('keuangan.index');
         Route::get('/keuangan/{transaksi}', [FinancialTransactionController::class, 'show'])->name('keuangan.show');
         Route::get('/laporan/keuangan', [FinancialTransactionController::class, 'laporan'])->name('laporan.keuangan');
+        Route::get('/laporan/keuangan/ekspor', [FinancialTransactionController::class, 'ekspor'])->name('laporan.keuangan.ekspor');
+    });
+
+    Route::middleware('role:direktur,manager,finance,gudang')->group(function () {
+        Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan/opname', [ReportController::class, 'opname'])->name('laporan.opname');
+        Route::get('/laporan/opname/ekspor', [ReportController::class, 'opnameEkspor'])->name('laporan.opname.ekspor');
+    });
+
+    Route::middleware('role:direktur,manager,gudang')->group(function () {
+        Route::get('/laporan/persediaan', [ReportController::class, 'persediaan'])->name('laporan.persediaan');
+        Route::get('/laporan/persediaan/ekspor', [ReportController::class, 'persediaanEkspor'])->name('laporan.persediaan.ekspor');
+    });
+
+    Route::middleware('role:direktur,manager,finance')->group(function () {
+        Route::get('/laporan/pergerakan', [ReportController::class, 'pergerakan'])->name('laporan.pergerakan');
+        Route::get('/laporan/pergerakan/ekspor', [ReportController::class, 'pergerakanEkspor'])->name('laporan.pergerakan.ekspor');
     });
 
     Route::middleware('role:gudang,manager,direktur,finance')->group(function () {

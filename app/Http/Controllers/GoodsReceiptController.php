@@ -7,7 +7,9 @@ use App\Models\GoodsReceiptItem;
 use App\Models\KoperasiInventory;
 use App\Models\KoperasiProduct;
 use App\Models\KoperasiStockMovement;
+use App\Models\Notification;
 use App\Models\PurchaseOrder;
+use App\Models\User;
 use App\Services\StockService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -131,6 +133,17 @@ class GoodsReceiptController extends Controller
 
         foreach (array_keys($rows) as $idProduk) {
             StockService::checkLowKoperasi(KoperasiProduct::find($idProduk));
+        }
+
+        foreach (User::whereHas('role', fn ($query) => $query->where('NAMA_ROLE', 'manager'))->pluck('ID_USER') as $userId) {
+            Notification::create([
+                'ID_USER' => $userId,
+                'JENIS_NOTIFIKASI' => 'penerimaan_barang',
+                'JUDUL' => "Penerimaan {$penerimaan->NOMOR_PENERIMAAN} dicatat",
+                'PESAN' => "Penerimaan barang {$penerimaan->NOMOR_PENERIMAAN} dari pengajuan {$pengajuan->NOMOR_PENGAJUAN} sudah dicatat Gudang.",
+                'STATUS_BACA' => 0,
+                'TANGGAL' => now(),
+            ]);
         }
 
         return redirect()->route('pengajuan-pembelian.show', $pengajuan)->with('sukses', "Penerimaan {$penerimaan->NOMOR_PENERIMAAN} berhasil dicatat.");

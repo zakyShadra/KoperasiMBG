@@ -47,8 +47,17 @@
                 @if(in_array(auth()->user()?->role?->NAMA_ROLE, ['finance', 'manager', 'direktur'], true))
                     <p class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-dim">Keuangan</p>
                     <a href="{{ route('keuangan.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('keuangan.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Transaksi Keuangan</a>
-                    <a href="{{ route('laporan.keuangan') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('laporan.keuangan') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Laporan Keuangan</a>
                 @endif
+                <p class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-dim">Laporan</p>
+                <a href="{{ route('laporan.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('laporan.index') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Semua Laporan</a>
+                @if(in_array(auth()->user()?->role?->NAMA_ROLE, ['direktur', 'manager', 'gudang'], true))
+                    <a href="{{ route('laporan.persediaan') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('laporan.persediaan*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Laporan Persediaan</a>
+                @endif
+                @if(in_array(auth()->user()?->role?->NAMA_ROLE, ['direktur', 'manager', 'finance'], true))
+                    <a href="{{ route('laporan.pergerakan') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('laporan.pergerakan*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Laporan Pergerakan</a>
+                    <a href="{{ route('laporan.keuangan') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('laporan.keuangan*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Laporan Keuangan</a>
+                @endif
+                <a href="{{ route('laporan.opname') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('laporan.opname*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Laporan Opname</a>
             @endif
             <a href="{{ route('notifikasi.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('notifikasi.index') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Notifikasi</a>
             @if(in_array(auth()->user()?->role?->NAMA_ROLE, ['barista', 'manager', 'direktur'], true))

@@ -7,6 +7,8 @@ use App\Models\KoperasiProduct;
 use App\Models\KoperasiSale;
 use App\Models\KoperasiSaleItem;
 use App\Models\KoperasiStockMovement;
+use App\Models\Notification;
+use App\Models\User;
 use App\Models\WarkopProduct;
 use App\Models\WarkopStockMovement;
 use App\Services\StockService;
@@ -145,6 +147,17 @@ class StockController extends Controller
 
         foreach ($data['items'] as $item) {
             StockService::checkLowKoperasi(KoperasiProduct::find($item['id_produk']));
+        }
+
+        foreach (User::whereHas('role', fn ($query) => $query->where('NAMA_ROLE', 'manager'))->pluck('ID_USER') as $userId) {
+            Notification::create([
+                'ID_USER' => $userId,
+                'JENIS_NOTIFIKASI' => 'penjualan_koperasi',
+                'JUDUL' => "Penjualan {$sale->NOMOR_PENJUALAN} dicatat",
+                'PESAN' => "Penjualan koperasi {$sale->NOMOR_PENJUALAN} kepada {$data['nama_pembeli']} total Rp ".number_format($sale->TOTAL_HARGA, 0, ',', '.').'.',
+                'STATUS_BACA' => 0,
+                'TANGGAL' => now(),
+            ]);
         }
 
         return redirect()->route('stok.riwayat')->with('sukses', "Penjualan {$sale->NOMOR_PENJUALAN} berhasil dicatat. Total Rp ".number_format($sale->TOTAL_HARGA, 0, ',', '.').'.');

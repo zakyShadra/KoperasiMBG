@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\FinancialTransaction;
 use App\Models\KoperasiSale;
 use App\Models\PurchaseOrder;
+use App\Services\ReportExport;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
@@ -93,6 +94,26 @@ class FinancialTransactionController extends Controller
             'selisih' => $totalMasuk - $totalKeluar,
             'filter' => $request->only(['jenis', 'dari', 'sampai']),
         ]);
+    }
+
+    public function ekspor(Request $request)
+    {
+        $rows = $this->filtered($request)
+            ->orderByDesc('TANGGAL_TRANSAKSI')
+            ->orderByDesc('ID_TRANSAKSI_KEUANGAN')
+            ->get()
+            ->map(fn ($item) => [
+                'TR-'.$item->ID_TRANSAKSI_KEUANGAN,
+                $item->TANGGAL_TRANSAKSI->format('Y-m-d'),
+                $item->JENIS_TRANSAKSI,
+                (float) $item->NOMINAL,
+                $item->KETERANGAN ?? '-',
+                $item->sale?->NOMOR_PENJUALAN ?? $item->order?->NOMOR_PENGAJUAN ?? '-',
+                $item->finance?->NAMA ?? '-',
+            ])->all();
+
+        return ReportExport::unduh($request, 'laporan-keuangan', 'Laporan Keuangan',
+            ['ID', 'Tanggal', 'Jenis', 'Nominal', 'Keterangan', 'Referensi', 'Finance'], $rows);
     }
 
     private function filtered(Request $request)

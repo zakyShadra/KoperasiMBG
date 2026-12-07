@@ -123,9 +123,9 @@ class StocktakeController extends Controller
 
         $opname->update(['STATUS' => 'diserahkan']);
 
-        $financeIds = User::whereHas('role', fn ($query) => $query->where('NAMA_ROLE', 'finance'))->pluck('ID_USER');
+        $userIds = User::whereHas('role', fn ($query) => $query->whereIn('NAMA_ROLE', ['finance', 'manager']))->pluck('ID_USER');
 
-        foreach ($financeIds as $userId) {
+        foreach ($userIds as $userId) {
             Notification::create([
                 'ID_USER' => $userId,
                 'JENIS_NOTIFIKASI' => 'stocktake_diserahkan',
@@ -210,8 +210,7 @@ class StocktakeController extends Controller
             }
         }
 
-        Notification::create([
-            'ID_USER' => $opname->ID_USER_GUDANG,
+        $notifikasi = [
             'JENIS_NOTIFIKASI' => $diverifikasi ? 'stocktake_diverifikasi' : 'stocktake_dikembalikan',
             'JUDUL' => "Opname {$opname->NOMOR_OPNAME} ".($diverifikasi ? 'diverifikasi' : 'dikembalikan'),
             'PESAN' => $diverifikasi
@@ -219,7 +218,13 @@ class StocktakeController extends Controller
                 : "Stock opname {$opname->NOMOR_OPNAME} dikembalikan Finance. Catatan: ".($data['catatan'] ?? '-').' Buat opname baru untuk mengirim ulang.',
             'STATUS_BACA' => 0,
             'TANGGAL' => now(),
-        ]);
+        ];
+
+        Notification::create(['ID_USER' => $opname->ID_USER_GUDANG] + $notifikasi);
+
+        foreach (User::whereHas('role', fn ($query) => $query->where('NAMA_ROLE', 'manager'))->pluck('ID_USER') as $userId) {
+            Notification::create(['ID_USER' => $userId] + $notifikasi);
+        }
 
         return redirect()->route('stock-opname.show', $opname)->with('sukses', "Opname {$opname->NOMOR_OPNAME} berhasil ".($diverifikasi ? 'diverifikasi.' : 'dikembalikan.'));
     }
