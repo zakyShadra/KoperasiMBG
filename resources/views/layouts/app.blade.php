@@ -22,6 +22,20 @@
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
                 Beranda
             </a>
+            @if(in_array(auth()->user()?->role?->NAMA_ROLE, ['gudang', 'manager', 'direktur', 'finance'], true))
+                <p class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-dim">Master Data</p>
+                <a href="{{ route('kategori.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('kategori.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Kategori</a>
+                <a href="{{ route('satuan.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('satuan.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Satuan</a>
+                <a href="{{ route('produk-koperasi.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('produk-koperasi.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Produk Koperasi</a>
+                <a href="{{ route('produk-warkop.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('produk-warkop.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Produk Warkop</a>
+                <p class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-dim">Stok</p>
+                @if(auth()->user()?->role?->NAMA_ROLE === 'gudang')
+                    <a href="{{ route('stok.masuk.create') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('stok.masuk.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Barang Masuk</a>
+                    <a href="{{ route('stok.jual.create') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('stok.jual.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Penjualan MBG</a>
+                @endif
+                <a href="{{ route('stok.riwayat') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('stok.riwayat') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Riwayat Stok</a>
+            @endif
+            <a href="{{ route('notifikasi.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('notifikasi.index') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Notifikasi</a>
             @if(auth()->user()?->role?->NAMA_ROLE === 'barista')
                 <a href="{{ route('barista.pesanan') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('barista.pesanan') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>
@@ -54,7 +68,7 @@
                 <input type="search" placeholder="Cari..." class="w-full rounded-full border border-white/[0.07] bg-surface px-4 py-2 text-sm text-paper placeholder:text-dim focus:border-mint/50 focus:outline-none">
             </div>
             <div class="ml-auto flex items-center gap-3 md:ml-0">
-                <a href="{{ route('dashboard') }}" title="Notifikasi" class="relative rounded-full border border-white/[0.07] bg-surface p-2.5 text-muted hover:text-paper">
+                <a href="{{ route('notifikasi.index') }}" title="Notifikasi" class="relative rounded-full border border-white/[0.07] bg-surface p-2.5 text-muted hover:text-paper">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                     @if(($notifikasiBelumDibaca ?? 0) > 0)
                         <span class="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-mint px-1 text-[10px] font-bold text-ink">{{ $notifikasiBelumDibaca }}</span>
