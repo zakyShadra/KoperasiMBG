@@ -49,6 +49,13 @@ class PurchaseOrder extends Model
         return $this->hasMany(GoodsReceipt::class, 'ID_PENGAJUAN', 'ID_PENGAJUAN');
     }
 
+    public function jumlahDiterima(int $idProduk): int
+    {
+        return (int) GoodsReceiptItem::where('ID_PRODUK_KOPERASI', $idProduk)
+            ->whereIn('ID_PENERIMAAN', $this->goodsReceipts()->select('ID_PENERIMAAN'))
+            ->sum('JUMLAH_DITERIMA');
+    }
+
     public function financialTransactions(): HasMany
     {
         return $this->hasMany(FinancialTransaction::class, 'ID_PENGAJUAN', 'ID_PENGAJUAN');

@@ -2,9 +2,12 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GoodsReceiptController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KoperasiProductController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PurchaseOrderController;
+use App\Http\Controllers\PurchaseRequestController;
 use App\Http\Controllers\SatuanController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\WarkopProductController;
@@ -80,5 +83,32 @@ Route::middleware(['auth', 'direktur.readonly'])->group(function () {
     Route::middleware('role:manager,gudang')->group(function () {
         Route::patch('/produk-koperasi/{produkKoperasi}/stok-minimum', [KoperasiProductController::class, 'updateMinimum'])->name('produk-koperasi.minimum');
         Route::patch('/produk-warkop/{produkWarkop}/stok-minimum', [WarkopProductController::class, 'updateMinimum'])->name('produk-warkop.minimum');
+    });
+
+    Route::middleware('role:gudang')->group(function () {
+        Route::get('/permintaan-kebutuhan/create', [PurchaseRequestController::class, 'create'])->name('permintaan-kebutuhan.create');
+        Route::post('/permintaan-kebutuhan', [PurchaseRequestController::class, 'store'])->name('permintaan-kebutuhan.store');
+        Route::post('/permintaan-kebutuhan/{permintaan}/submit', [PurchaseRequestController::class, 'submit'])->name('permintaan-kebutuhan.submit');
+
+        Route::get('/pengajuan-pembelian/{pengajuan}/penerimaan/create', [GoodsReceiptController::class, 'create'])->name('penerimaan-barang.create');
+        Route::post('/pengajuan-pembelian/{pengajuan}/penerimaan', [GoodsReceiptController::class, 'store'])->name('penerimaan-barang.store');
+    });
+
+    Route::middleware('role:finance')->group(function () {
+        Route::get('/pengajuan-pembelian/create', [PurchaseOrderController::class, 'create'])->name('pengajuan-pembelian.create');
+        Route::post('/pengajuan-pembelian', [PurchaseOrderController::class, 'store'])->name('pengajuan-pembelian.store');
+        Route::post('/pengajuan-pembelian/{pengajuan}/submit', [PurchaseOrderController::class, 'submit'])->name('pengajuan-pembelian.submit');
+    });
+
+    Route::middleware('role:manager')->group(function () {
+        Route::get('/persetujuan-pembelian', [PurchaseOrderController::class, 'approval'])->name('pengajuan-pembelian.approval');
+        Route::post('/pengajuan-pembelian/{pengajuan}/keputusan', [PurchaseOrderController::class, 'decide'])->name('pengajuan-pembelian.decide');
+    });
+
+    Route::middleware('role:gudang,manager,direktur,finance')->group(function () {
+        Route::get('/permintaan-kebutuhan', [PurchaseRequestController::class, 'index'])->name('permintaan-kebutuhan.index');
+        Route::get('/permintaan-kebutuhan/{permintaan}', [PurchaseRequestController::class, 'show'])->name('permintaan-kebutuhan.show');
+        Route::get('/pengajuan-pembelian', [PurchaseOrderController::class, 'index'])->name('pengajuan-pembelian.index');
+        Route::get('/pengajuan-pembelian/{pengajuan}', [PurchaseOrderController::class, 'show'])->name('pengajuan-pembelian.show');
     });
 });

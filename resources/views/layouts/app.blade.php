@@ -34,6 +34,12 @@
                     <a href="{{ route('stok.jual.create') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('stok.jual.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Penjualan MBG</a>
                 @endif
                 <a href="{{ route('stok.riwayat') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('stok.riwayat') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Riwayat Stok</a>
+                <p class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-dim">Pembelian</p>
+                <a href="{{ route('permintaan-kebutuhan.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('permintaan-kebutuhan.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Permintaan Kebutuhan</a>
+                <a href="{{ route('pengajuan-pembelian.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('pengajuan-pembelian.index', 'pengajuan-pembelian.show', 'pengajuan-pembelian.create') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Pengajuan Pembelian</a>
+                @if(auth()->user()?->role?->NAMA_ROLE === 'manager')
+                    <a href="{{ route('pengajuan-pembelian.approval') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('pengajuan-pembelian.approval') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Persetujuan Pembelian</a>
+                @endif
             @endif
             <a href="{{ route('notifikasi.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('notifikasi.index') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Notifikasi</a>
             @if(auth()->user()?->role?->NAMA_ROLE === 'barista')
