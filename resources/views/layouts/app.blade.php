@@ -46,10 +46,13 @@
                 @endif
             @endif
             <a href="{{ route('notifikasi.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('notifikasi.index') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Notifikasi</a>
-            @if(auth()->user()?->role?->NAMA_ROLE === 'barista')
-                <a href="{{ route('barista.pesanan') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('barista.pesanan') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">
+            @if(in_array(auth()->user()?->role?->NAMA_ROLE, ['barista', 'manager', 'direktur'], true))
+                <a href="{{ route('barista.pesanan') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('barista.pesanan*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>
                     Pesanan
+                </a>
+                <a href="{{ route('barista.meja') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('barista.meja') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">
+                    Daftar Meja
                 </a>
             @endif
         </nav>

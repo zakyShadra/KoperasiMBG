@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\BaristaOrderController;
+use App\Http\Controllers\BaristaTableController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoodsReceiptController;
 use App\Http\Controllers\KategoriController;
@@ -11,13 +13,16 @@ use App\Http\Controllers\PurchaseRequestController;
 use App\Http\Controllers\SatuanController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\StocktakeController;
+use App\Http\Controllers\WarkopController;
 use App\Http\Controllers\WarkopProductController;
 use App\Models\Notification;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
-});
+Route::get('/', [WarkopController::class, 'index'])->name('warkop.katalog');
+
+Route::get('/warkop/meja/{kodeQr}', [WarkopController::class, 'meja'])->name('warkop.meja');
+Route::post('/warkop/pesan', [WarkopController::class, 'pesan'])->name('warkop.pesan');
+Route::get('/warkop/pesanan/{pesanan}', [WarkopController::class, 'konfirmasi'])->name('warkop.pesanan.konfirmasi');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
@@ -29,9 +34,18 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 Route::middleware(['auth', 'direktur.readonly'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/barista/pesanan', function () {
-        return redirect()->route('dashboard');
-    })->middleware('role:barista')->name('barista.pesanan');
+    Route::middleware('role:barista')->group(function () {
+        Route::get('/barista/pesanan/manual', [BaristaOrderController::class, 'create'])->name('barista.pesanan.create');
+        Route::post('/barista/pesanan', [BaristaOrderController::class, 'store'])->name('barista.pesanan.store');
+        Route::patch('/barista/pesanan/{pesanan}/status', [BaristaOrderController::class, 'updateStatus'])->name('barista.pesanan.status');
+        Route::post('/barista/pesanan/{pesanan}/batal', [BaristaOrderController::class, 'cancel'])->name('barista.pesanan.batal');
+    });
+
+    Route::middleware('role:barista,manager,direktur')->group(function () {
+        Route::get('/barista/pesanan', [BaristaOrderController::class, 'index'])->name('barista.pesanan');
+        Route::get('/barista/pesanan/{pesanan}', [BaristaOrderController::class, 'show'])->name('barista.pesanan.show');
+        Route::get('/barista/meja', [BaristaTableController::class, 'index'])->name('barista.meja');
+    });
 
     Route::post('/notifikasi/{notifikasi}/baca', function (Notification $notifikasi) {
         abort_unless($notifikasi->ID_USER === auth()->id(), 403);

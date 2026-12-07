@@ -8,6 +8,7 @@ use App\Models\KoperasiProduct;
 use App\Models\Satuan;
 use App\Models\WarkopInventory;
 use App\Models\WarkopProduct;
+use App\Models\WarkopTable;
 use App\Services\StockService;
 use Illuminate\Database\Seeder;
 
@@ -95,5 +96,11 @@ class MasterDataSeeder extends Seeder
 
             StockService::checkLowWarkop($produk);
         }
+
+        WarkopTable::create([
+            'NOMOR_MEJA' => '1',
+            'KODE_QR' => 'MEJA-01',
+            'STATUS' => 'tersedia',
+        ]);
     }
 }
