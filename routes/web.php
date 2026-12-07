@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BaristaOrderController;
 use App\Http\Controllers\BaristaTableController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FinancialTransactionController;
 use App\Http\Controllers\GoodsReceiptController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KoperasiProductController;
@@ -62,6 +63,7 @@ Route::middleware(['auth', 'direktur.readonly'])->group(function () {
         Route::get('/produk-koperasi', [KoperasiProductController::class, 'index'])->name('produk-koperasi.index');
         Route::get('/produk-warkop', [WarkopProductController::class, 'index'])->name('produk-warkop.index');
         Route::get('/stok/riwayat', [StockController::class, 'riwayat'])->name('stok.riwayat');
+        Route::get('/stok/penjualan/{penjualan}', [StockController::class, 'showPenjualan'])->name('stok.penjualan.show');
     });
 
     Route::middleware('role:gudang')->group(function () {
@@ -137,6 +139,17 @@ Route::middleware(['auth', 'direktur.readonly'])->group(function () {
     Route::middleware('role:manager')->group(function () {
         Route::get('/persetujuan-pembelian', [PurchaseOrderController::class, 'approval'])->name('pengajuan-pembelian.approval');
         Route::post('/pengajuan-pembelian/{pengajuan}/keputusan', [PurchaseOrderController::class, 'decide'])->name('pengajuan-pembelian.decide');
+    });
+
+    Route::middleware('role:finance')->group(function () {
+        Route::get('/keuangan/create', [FinancialTransactionController::class, 'create'])->name('keuangan.create');
+        Route::post('/keuangan', [FinancialTransactionController::class, 'store'])->name('keuangan.store');
+    });
+
+    Route::middleware('role:finance,manager,direktur')->group(function () {
+        Route::get('/keuangan', [FinancialTransactionController::class, 'index'])->name('keuangan.index');
+        Route::get('/keuangan/{transaksi}', [FinancialTransactionController::class, 'show'])->name('keuangan.show');
+        Route::get('/laporan/keuangan', [FinancialTransactionController::class, 'laporan'])->name('laporan.keuangan');
     });
 
     Route::middleware('role:gudang,manager,direktur,finance')->group(function () {

@@ -99,6 +99,9 @@
                 <button type="submit" name="keputusan" value="tolak" class="rounded-full bg-red-400/10 px-4 py-2 text-sm font-medium text-red-300 hover:bg-red-400/20">Tolak</button>
             </form>
         @endif
+        @if(in_array($pengajuan->STATUS, ['disetujui', 'dalam pemenuhan', 'selesai'], true) && auth()->user()->role?->NAMA_ROLE === 'finance')
+            <a href="{{ route('keuangan.create', ['jenis' => 'keluar', 'id_pengajuan' => $pengajuan->ID_PENGAJUAN]) }}" class="rounded-full bg-mint px-4 py-2 text-sm font-semibold text-ink">Catat Uang Keluar</a>
+        @endif
         @if(in_array($pengajuan->STATUS, ['disetujui', 'dalam pemenuhan'], true) && auth()->user()->role?->NAMA_ROLE === 'gudang')
             <a href="{{ route('penerimaan-barang.create', $pengajuan) }}" class="rounded-full bg-mint px-4 py-2 text-sm font-semibold text-ink">Terima Barang</a>
         @endif

@@ -150,6 +150,13 @@ class StockController extends Controller
         return redirect()->route('stok.riwayat')->with('sukses', "Penjualan {$sale->NOMOR_PENJUALAN} berhasil dicatat. Total Rp ".number_format($sale->TOTAL_HARGA, 0, ',', '.').'.');
     }
 
+    public function showPenjualan(KoperasiSale $penjualan)
+    {
+        $penjualan->load(['gudang', 'items.product.satuan', 'financialTransactions.finance']);
+
+        return view('stok.penjualan', ['penjualan' => $penjualan]);
+    }
+
     public function riwayat(Request $request)
     {
         $tipe = $request->tipe === 'warkop' ? 'warkop' : 'koperasi';

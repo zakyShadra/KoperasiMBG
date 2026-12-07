@@ -56,7 +56,13 @@
                         <td class="px-5 py-3">{{ $item->JUMLAH }}</td>
                         <td class="px-5 py-3 text-muted">{{ $item->STOK_SEBELUM ?? '-' }}</td>
                         <td class="px-5 py-3 text-muted">{{ $item->STOK_SESUDAH ?? '-' }}</td>
-                        <td class="px-5 py-3 text-muted">{{ $item->SUMBER ?? '-' }}</td>
+                        <td class="px-5 py-3 text-muted">
+                            @if($tipe === 'koperasi' && $item->SUMBER === 'penjualan' && $item->REFERENSI_ID)
+                                <a href="{{ route('stok.penjualan.show', $item->REFERENSI_ID) }}" class="text-mint hover:underline">penjualan</a>
+                            @else
+                                {{ $item->SUMBER ?? '-' }}
+                            @endif
+                        </td>
                     </tr>
                 @empty
                     <tr><td colspan="7" class="px-5 py-6 text-center text-muted">Belum ada pergerakan stok.</td></tr>

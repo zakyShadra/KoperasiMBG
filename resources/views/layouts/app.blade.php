@@ -44,6 +44,11 @@
                 @if(auth()->user()?->role?->NAMA_ROLE === 'manager')
                     <a href="{{ route('pengajuan-pembelian.approval') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('pengajuan-pembelian.approval') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Persetujuan Pembelian</a>
                 @endif
+                @if(in_array(auth()->user()?->role?->NAMA_ROLE, ['finance', 'manager', 'direktur'], true))
+                    <p class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-dim">Keuangan</p>
+                    <a href="{{ route('keuangan.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('keuangan.*') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Transaksi Keuangan</a>
+                    <a href="{{ route('laporan.keuangan') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('laporan.keuangan') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Laporan Keuangan</a>
+                @endif
             @endif
             <a href="{{ route('notifikasi.index') }}" class="flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium {{ request()->routeIs('notifikasi.index') ? 'bg-white text-ink' : 'text-muted hover:bg-white/5 hover:text-paper' }}">Notifikasi</a>
             @if(in_array(auth()->user()?->role?->NAMA_ROLE, ['barista', 'manager', 'direktur'], true))
