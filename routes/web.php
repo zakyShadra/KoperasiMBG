@@ -10,6 +10,7 @@ use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\PurchaseRequestController;
 use App\Http\Controllers\SatuanController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\StocktakeController;
 use App\Http\Controllers\WarkopProductController;
 use App\Models\Notification;
 use Illuminate\Support\Facades\Route;
@@ -83,6 +84,25 @@ Route::middleware(['auth', 'direktur.readonly'])->group(function () {
     Route::middleware('role:manager,gudang')->group(function () {
         Route::patch('/produk-koperasi/{produkKoperasi}/stok-minimum', [KoperasiProductController::class, 'updateMinimum'])->name('produk-koperasi.minimum');
         Route::patch('/produk-warkop/{produkWarkop}/stok-minimum', [WarkopProductController::class, 'updateMinimum'])->name('produk-warkop.minimum');
+    });
+
+    Route::middleware('role:gudang')->group(function () {
+        Route::get('/stock-opname/create', [StocktakeController::class, 'create'])->name('stock-opname.create');
+        Route::post('/stock-opname', [StocktakeController::class, 'store'])->name('stock-opname.store');
+        Route::get('/stock-opname/{opname}/edit', [StocktakeController::class, 'edit'])->name('stock-opname.edit');
+        Route::put('/stock-opname/{opname}', [StocktakeController::class, 'update'])->name('stock-opname.update');
+        Route::delete('/stock-opname/{opname}', [StocktakeController::class, 'destroy'])->name('stock-opname.destroy');
+        Route::post('/stock-opname/{opname}/submit', [StocktakeController::class, 'submit'])->name('stock-opname.submit');
+    });
+
+    Route::middleware('role:finance')->group(function () {
+        Route::get('/verifikasi-opname', [StocktakeController::class, 'verify'])->name('verifikasi-opname.index');
+        Route::post('/stock-opname/{opname}/keputusan', [StocktakeController::class, 'decide'])->name('stock-opname.decide');
+    });
+
+    Route::middleware('role:gudang,manager,direktur,finance')->group(function () {
+        Route::get('/stock-opname', [StocktakeController::class, 'index'])->name('stock-opname.index');
+        Route::get('/stock-opname/{opname}', [StocktakeController::class, 'show'])->name('stock-opname.show');
     });
 
     Route::middleware('role:gudang')->group(function () {
