@@ -26,6 +26,10 @@
                        class="rounded-lg px-3 py-2 transition {{ request()->routeIs('units.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
                         Satuan
                     </a>
+                    <a href="{{ route('stocktakes.index') }}"
+                       class="rounded-lg px-3 py-2 transition {{ request()->routeIs('stocktakes.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                        Stock Opname
+                    </a>
                 </nav>
             </div>
             <span class="text-xs font-medium text-slate-500">Modul Master Data</span>

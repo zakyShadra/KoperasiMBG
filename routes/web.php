@@ -17,3 +17,4 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/master_data.php';
+require __DIR__.'/stocktake.php';
