@@ -15,3 +15,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });
+
+require __DIR__.'/master_data.php';
+require __DIR__.'/stocktake.php';
